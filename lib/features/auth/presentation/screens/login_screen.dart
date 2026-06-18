@@ -1,6 +1,7 @@
 import 'package:ecommerce_app_api_26/features/auth/data/auth_api/auth_api.dart';
 import 'package:ecommerce_app_api_26/features/auth/data/models/response/login_response_model.dart';
 import 'package:ecommerce_app_api_26/features/home/presentation/screens/home_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:ecommerce_app_api_26/features/auth/presentation/screens/signup_screen.dart';
 import 'package:ecommerce_app_api_26/features/main_wrapper/presentation/screens/main_wrapper.dart';
@@ -113,16 +114,24 @@ class _LoginScreenState extends State<LoginScreen> {
                                   email: _emailController.text,
                                   password: _passwordController.text,
                                 );
+                                if(FirebaseAuth.instance.currentUser!.emailVerified)
+                                {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text("Loggid in")),
+                                  );
 
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text("Loggid in")),
-                                );
+                                  Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                      builder: (_) => MainWrapper(),
+                                    ),
+                                  );
+                                }
+                                else{
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text("Please verify your email first")),
+                                  );
+                                }
 
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (_) => MainWrapper(),
-                                  ),
-                                );
                               } catch (error) {
                                 setState(() {
                                   isLoading = false;
